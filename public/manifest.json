@@ -1,0 +1,10 @@
+{
+  "name": "AeroDrop Studio",
+  "short_name": "AeroDrop",
+  "description": "High-speed peer-to-peer studio media transfer with parallel WebRTC DataChannels, smart compression, and crash-safe resume.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "orientation": "portrait"
+}

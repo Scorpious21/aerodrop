@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #07090D;
+  --bg-surface: #0F141C;
+  --bg-surface-glass: rgba(15, 20, 28, 0.72);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+  --accent-primary: #38BDF8;
+  --accent-success: #2DD4BF;
+  --accent-warn: #FBBF24;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.glass-panel {
+  background: var(--bg-surface-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-panel-strong {
+  background: rgba(15, 20, 28, 0.88);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-pill {
+  background: rgba(15, 20, 28, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+.queue-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}
+
+/* GPU-only 60fps keyframes (transform/opacity only) */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes subtle-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.animate-radar-pulse {
+  animation: radar-pulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-radar-pulse-delay-1 {
+  animation: radar-pulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 1.2s;
+  will-change: transform, opacity;
+}
+
+.animate-radar-pulse-delay-2 {
+  animation: radar-pulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 2.4s;
+  will-change: transform, opacity;
+}
+
+.animate-subtle-glow {
+  animation: subtle-glow 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
